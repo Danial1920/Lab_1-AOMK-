@@ -130,4 +130,6 @@ section('Повторение из корня проекта')
 code(['export ECO_FRAMEWORK="$HOME/Downloads/Eco.Framework"','make lab3-verify','make check eco-test-variants validation-build'])
 section('Вывод')
 body('Опыт подтверждает схему «два источника — два приёмника» и независимость четырёх подписок. Проверка коэффициентов показывает точность результата, а проверка промежуточных событий различает работу Гаусса и QR даже при совпадающем ответе.')
-d.save(root/'EcoLab3_Report.docx')
+report = root/'reports/EcoLab3_Report.docx'
+report.parent.mkdir(exist_ok=True)
+d.save(report)

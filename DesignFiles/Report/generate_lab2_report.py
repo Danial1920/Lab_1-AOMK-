@@ -1,5 +1,4 @@
 from pathlib import Path
-from shutil import copyfile
 from docx import Document
 from docx.shared import Cm, Pt, RGBColor
 from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -8,7 +7,7 @@ from docx.oxml.ns import qn
 from docx.enum.table import WD_TABLE_ALIGNMENT, WD_CELL_VERTICAL_ALIGNMENT
 
 ROOT=Path(__file__).resolve().parents[2]
-OUT=ROOT/'DesignFiles/Report/EcoLab2_Report.docx'
+OUT=ROOT/'reports/EcoLab2_Report.docx'
 doc=Document()
 sec=doc.sections[0]
 sec.page_width=Cm(21);sec.page_height=Cm(29.7)
@@ -197,5 +196,4 @@ p('Реализация демонстрирует требуемые механ
 p('Источники: Задание_2.pdf; peerf-eco/Eco.Education, 001.InsideACOM; официальные заголовки Eco.Framework; исходники и логи этого проекта. Текст системного промпта хранится отдельно в DesignFiles/Prompt.','Caption')
 OUT.parent.mkdir(parents=True,exist_ok=True)
 doc.save(OUT)
-copyfile(OUT,ROOT/'EcoLab2_Report.docx')
 print(OUT)

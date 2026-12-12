@@ -1,0 +1,14 @@
+EcoOS / Raspberry Pi 3B / Worst Fit #13
+PASS seven holes: 130 usable bytes
+request=16; returned slot=7; observed capacity=32 bytes
+PASS lecture: slot 7 (32 bytes)
+PASS equal maxima: first 32
+PASS 25 bytes do not fit in 24
+PASS exact fit after refusal
+PASS free and reuse
+PASS odd requests: 16-byte alignment
+PASS coalesce both neighbours
+PASS realloc preserves data and size
+PASS failed growth preserves allocation
+RESULT passed=10 failed=0
+UNITTEST COMPLETE

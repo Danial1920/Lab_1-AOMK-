@@ -23,7 +23,8 @@ rows = []
 for config in ('Debug', 'Release'):
     rows.append([config] + [verify_output((build/config/(mode+'.log')).read_text())
                             for mode in ('Static', 'Dynamic')])
-with ZipFile(root/'EcoLab3_Report.docx') as doc:
+report = root/'reports/EcoLab3_Report.docx'
+with ZipFile(report) as doc:
     xml = ET.fromstring(doc.read('word/document.xml'))
     ns = {'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main'}
     tables = []
@@ -61,7 +62,7 @@ print('LAB3 SUBMISSION PASS: two sources, two sinks, four callbacks, selective d
 
 # Keep the submission self-contained for both the immediate demo and a rebuild
 # with the official SDK installed. Ship only sources and shared Xcode settings.
-project_files = {root/name for name in ('Makefile','README.md','COMPLIANCE.md','EcoLab3_Report.docx')}
+project_files = {root/'Makefile', root/'README.md', root/'COMPLIANCE.md', report}
 patterns = (
     'SourceFiles/*.c', 'HeaderFiles/*.h', 'SharedFiles/*', 'UnitTestFiles/*/*.c',
     'UnitTestFiles/*/*.h', 'DependenciesFiles/*/SharedFiles/*.h',
